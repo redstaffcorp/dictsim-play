@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valdoria · Demokrácia-leépítés (demó)</title>
+<meta name="claude:search" content="Szatirikus, körökre osztott stratégiai demó: egy kitalált ország miniszterelnökeként tíz kör alatt lebontod a demokráciát, miközben a hadnagyaid torzított jelentéseket hoznak. Javaslatkártyákból választasz, valódi kockadobások döntenek, a végén leleplezés mutatja a valóságot. Propagandaplakát- és titkos akta-stílus.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Courier+Prime:wght@400;700&family=Cinzel:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="poster">
+  <div class="emblem" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="5"/><polygon points="50,14 59,40 87,40 64,56 73,83 50,67 27,83 36,56 13,40 41,40" fill="currentColor"/></svg>
+  </div>
+  <div class="brand">
+    <div class="country">VALDORIA</div>
+    <div class="subtitle">Demokrácia-leépítés · interaktív demó</div>
+  </div>
+  <div class="hud">
+    <div id="hud-title" class="leader-title">Miniszterelnök</div>
+    <div class="hud-row"><span id="hud-turn">1 / 10. kör</span><span id="hud-treasury">Kincstár: 100 M</span></div>
+  </div>
+</header>
+
+<main id="game" class="grid hidden">
+  <section class="dossier" id="report">
+    <div class="stamp">Szigorúan titkos</div>
+    <div class="file-tab">JELENTÉS</div>
+    <div id="report-body"></div>
+  </section>
+
+  <section class="desk">
+    <h2 id="phase-title" class="phase">1. kör</h2>
+    <p id="phase-intro" class="phase-intro"></p>
+    <div id="cards" class="cards"></div>
+    <div id="outcome" class="outcome hidden"></div>
+  </section>
+
+  <aside class="side">
+    <div class="street">
+      <h3>Az utca hangja</h3>
+      <div id="jokes"></div>
+    </div>
+    <div class="newslog">
+      <h3>Napló</h3>
+      <ol id="log" reversed></ol>
+    </div>
+  </aside>
+</main>
+
+<div id="overlay" class="overlay">
+  <div class="intro-poster">
+    <div class="big-star" aria-hidden="true">★</div>
+    <h1>VALDORIA</h1>
+    <p class="lead">Frissen megválasztott miniszterelnök vagy, gyenge többséggel.</p>
+    <p>Tíz kör alatt lebonthatod a demokráciát: médiát, bíróságot, választási rendszert. Minden körben a hadnagyaid jelentést hoznak, és javaslatokat tesznek. A jelentésük azonban <b>nem a valóság</b>: van benne mérési zaj, és ahogy nő körülötted a talpnyalók aránya, egyre inkább szépítenek.</p>
+    <p>A háttérben fut a csoportok haragja, félelme és tájékozottsága, a hübriszed, és minden körben valódi kockadobás dönt kiszivárgásról, árulásról, sikerről. Nincs két egyforma menet.</p>
+    <p>A végén jön a leleplezés: mi volt a valóság, és mikor kezdtél elszakadni tőle.</p>
+    <button id="start-btn" class="btn primary">Hivatalba lépek</button>
+    <p id="best" class="best"></p>
+  </div>
+</div>
+
+<div id="ending" class="ending hidden"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

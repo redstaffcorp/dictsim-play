@@ -1,0 +1,14 @@
+VALDORIA – demokrácia-leépítés, interaktív demó
+
+Indítás: csomagold ki a zipet, és kattints duplán az index.html-re.
+Chrome-ban (és más böngészőben is) szerver nélkül, internet nélkül fut.
+
+Fájlok:
+  index.html  – az oldal
+  style.css   – a plakát- és akta-stílus
+  game.js     – a játék logikája (sima JavaScript, nincs modul, nincs letöltés)
+
+Minden menet más: a véletlen a böngésző kriptográfiai véletlenforrásából jön.
+A legjobb pontszámot a böngésző helyi tárolója jegyzi meg ezen a gépen.
+
+Fejlesztőknek: a konzolban a valdoriaAuto() véletlenszerűen végigjátszik egy menetet.

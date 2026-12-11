@@ -1,0 +1,152 @@
+:root{
+  --red:#B3261E; --cream:#EFE6D2; --black:#1A1714; --manila:#E6D3A8; --gold:#C9A23A;
+  --ink:#2a2420; --muted:#6b5f52;
+  --head:"Oswald","Bebas Neue","Impact","Haettenschweiler","Arial Narrow Bold","Arial Black",sans-serif;
+  --mono:"Courier Prime","Courier New",Courier,monospace;
+  --gilt:"Cinzel","Trajan Pro","Palatino Linotype","Book Antiqua",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif; font-size:16px; line-height:1.45;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);
+  background-size:4px 4px; min-height:100vh;
+}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer}
+
+/* ---------- plakát fejléc ---------- */
+.poster{
+  display:flex; align-items:center; gap:16px; padding:10px 20px;
+  background:var(--red); color:var(--cream);
+  border-bottom:6px solid var(--black);
+  background-image:repeating-linear-gradient(115deg,transparent 0 60px,rgba(0,0,0,.08) 60px 120px);
+}
+.emblem{width:54px;height:54px;color:var(--cream);flex:none}
+.brand{flex:1;min-width:0}
+.country{font-family:var(--head);font-size:40px;letter-spacing:6px;line-height:1;font-weight:700}
+.subtitle{font-family:var(--head);font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.hud{text-align:right;font-family:var(--head);text-transform:uppercase;letter-spacing:1px}
+.leader-title{font-size:18px;font-weight:700}
+.hud-row{display:flex;gap:14px;justify-content:flex-end;font-size:13px;opacity:.9}
+
+/* ---------- elrendezés ---------- */
+.grid{
+  display:grid; grid-template-columns:minmax(280px,1fr) minmax(320px,1.35fr) minmax(240px,.8fr);
+  gap:20px; padding:20px; max-width:1400px; margin:0 auto;
+}
+@media (max-width:1000px){ .grid{grid-template-columns:1fr} .country{font-size:30px;letter-spacing:4px} }
+@media (max-width:560px){ .poster{flex-wrap:wrap;padding:8px 12px} .hud{text-align:left;width:100%} .hud-row{justify-content:flex-start} .grid{padding:12px;gap:14px} }
+
+/* ---------- akta / jelentés ---------- */
+.dossier{
+  position:relative; background:var(--manila); padding:26px 20px 20px;
+  font-family:var(--mono); font-size:14.5px; color:#2b2318;
+  box-shadow:0 2px 0 #b89f6c,0 8px 18px rgba(0,0,0,.18);
+  border-top:2px solid #cdb787; align-self:start;
+}
+.file-tab{position:absolute;top:-16px;left:18px;background:var(--manila);padding:2px 14px;font-family:var(--head);letter-spacing:3px;font-size:13px;border-radius:4px 4px 0 0}
+.stamp{
+  position:absolute; top:-10px; right:10px; transform:rotate(6deg); background:var(--manila);
+  border:3px solid var(--red); color:var(--red); padding:2px 8px;
+  font-family:var(--head); text-transform:uppercase; letter-spacing:2px; font-size:13px; opacity:.8;
+}
+.rep-from{font-weight:bold;margin:0 0 8px;padding-right:110px}
+.rep-text{margin:0 0 12px}
+.redact{background:var(--black);color:var(--black);padding:0 3px;user-select:none}
+.bars{margin:10px 0 6px}
+.bar{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.bar .track{height:12px;background:rgba(0,0,0,.12);position:relative}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--black)}
+.bar .fill.hot{background:var(--red)}
+.bar .lbl{text-align:right}
+.poll{margin-top:12px;padding-top:10px;border-top:1px dashed #8d7a55}
+.poll b{font-size:22px}
+.truth-note{margin-top:10px;padding:6px 8px;border:2px solid var(--black);background:#fff8;font-size:13px}
+
+/* ---------- asztal / kártyák ---------- */
+.phase{font-family:var(--head);text-transform:uppercase;letter-spacing:2px;font-size:28px;margin:0 0 4px;color:var(--red)}
+.phase-intro{margin:0 0 14px;font-style:italic}
+.cards{display:grid;gap:14px}
+.card{
+  text-align:left; background:#fffaf0; border:3px solid var(--black); padding:14px 16px 12px;
+  position:relative; transition:transform .12s, box-shadow .12s; color:inherit; width:100%;
+  box-shadow:5px 5px 0 var(--black);
+}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red);outline:none}
+.card .who{font-family:var(--head);text-transform:uppercase;font-size:12px;letter-spacing:1.5px;color:var(--muted)}
+.card h4{font-family:var(--head);font-size:20px;margin:2px 0 6px;letter-spacing:.5px;text-transform:uppercase;line-height:1.15}
+.card p{margin:0 0 8px;font-size:15px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px}
+.tag{border:1.5px solid var(--black);padding:0 6px}
+.tag.low{background:#e3ecd4}.tag.mid{background:#f3e2b3}.tag.high{background:#f2c4bd}
+.tag.camp{background:var(--black);color:var(--cream)}
+.card.finale{border-color:var(--red)}
+.card.finale .odds{font-family:var(--head);font-size:22px;color:var(--red)}
+
+.outcome{background:var(--black);color:var(--cream);padding:16px 18px;margin-top:4px;border-left:8px solid var(--red)}
+.outcome h4{font-family:var(--head);text-transform:uppercase;letter-spacing:1.5px;margin:0 0 8px;font-size:20px}
+.outcome p{margin:6px 0}
+.dice{font-family:var(--mono);font-size:13.5px;background:rgba(255,255,255,.08);padding:4px 8px;display:inline-block;margin:3px 0}
+.dice.bad{color:#ffb4a8}.dice.good{color:#cfe8b0}
+.btn{font-family:var(--head);text-transform:uppercase;letter-spacing:2px;border:3px solid var(--black);background:var(--cream);color:var(--black);padding:10px 22px;font-size:17px;margin-top:10px}
+.btn.primary{background:var(--red);color:var(--cream);border-color:var(--black);box-shadow:4px 4px 0 var(--black)}
+.btn:hover{filter:brightness(1.08)}
+
+/* ---------- oldalsáv ---------- */
+.side{display:flex;flex-direction:column;gap:18px}
+.side h3{font-family:var(--head);text-transform:uppercase;letter-spacing:2px;margin:0 0 8px;font-size:17px;border-bottom:3px solid var(--black)}
+.joke{background:#fffaf0;border:2px dashed var(--muted);padding:8px 10px;margin-bottom:8px;font-size:14.5px;position:relative}
+.joke .jt{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:block;margin-bottom:2px}
+.joke.new{animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+#log{margin:0;padding-left:26px;font-size:13.5px;font-family:var(--mono)}
+#log li{margin-bottom:6px}
+
+/* ---------- nyitó és záró ---------- */
+.overlay{position:fixed;inset:0;background:rgba(26,23,20,.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;overflow:auto}
+.intro-poster{
+  max-width:620px;background:var(--red);color:var(--cream);padding:28px 30px;border:6px solid var(--black);
+  box-shadow:12px 12px 0 var(--black);text-align:center;
+}
+.intro-poster h1{font-family:var(--head);font-size:64px;letter-spacing:10px;margin:0;line-height:1}
+.intro-poster .big-star{font-size:60px;line-height:1}
+.intro-poster p{text-align:left}
+.intro-poster .lead{font-family:var(--head);font-size:20px;text-align:center;letter-spacing:1px}
+.intro-poster .btn{background:var(--cream);color:var(--black)}
+.best{font-family:var(--mono);font-size:13px;text-align:center!important;opacity:.85}
+
+.ending{max-width:1000px;margin:20px auto;padding:0 20px 40px}
+.ending .verdict{background:var(--black);color:var(--cream);padding:22px 24px;border-left:12px solid var(--red)}
+.ending .verdict h2{font-family:var(--head);text-transform:uppercase;letter-spacing:3px;font-size:34px;margin:0 0 6px;line-height:1.1}
+.ending .verdict .label{font-family:var(--mono);color:var(--gold)}
+.ending h3{font-family:var(--head);text-transform:uppercase;letter-spacing:2px;font-size:22px;border-bottom:3px solid var(--black);margin:28px 0 10px}
+.score{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.score div{background:rgba(255,255,255,.08);padding:8px 12px;font-family:var(--mono)}
+.score b{display:block;font-family:var(--head);font-size:26px;color:var(--gold)}
+.reveal-list li{margin-bottom:8px}
+.chart-wrap{background:#fffaf0;border:3px solid var(--black);padding:10px}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;margin-top:6px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}
+table.tl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;background:#fffaf0}
+table.tl th,table.tl td{border:1px solid #bbb0a0;padding:5px 6px;text-align:left;vertical-align:top}
+table.tl th{background:var(--black);color:var(--cream);font-weight:normal}
+table.tl tr.sab td{background:#f8dcd6}
+.tl-wrap{overflow-x:auto}
+
+/* ---------- hübrisz: aranyosodás ---------- */
+body.g1 .poster{background-color:#8f1d17;border-bottom-color:var(--gold)}
+body.g1 .card{border-color:#5a4520;box-shadow:5px 5px 0 var(--gold)}
+body.g1 .leader-title{color:#ffe08a}
+body.g1 .phase{color:#8a6d1c}
+body.g2{background-color:#f1e4bf}
+body.g2 .poster{background:linear-gradient(90deg,#7d1914,#a8811f 50%,#7d1914);border-bottom:6px double var(--gold)}
+body.g2 .leader-title,body.g2 .country{font-family:var(--gilt);font-variant:small-caps;color:#ffe9a6;text-shadow:0 1px 0 #5a3d00}
+body.g2 .card{background:linear-gradient(#fffaf0,#f8ecc6);border:3px double var(--gold);box-shadow:5px 5px 0 #8a6d1c}
+body.g2 .card h4,body.g2 .phase{font-family:var(--gilt);font-variant:small-caps;text-transform:none;color:#7a5c10}
+body.g2 .dossier{background:linear-gradient(#f3dfa1,#e8cd84);border-top-color:var(--gold)}
+body.g2 .stamp{border-color:var(--gold);color:#8a6d1c}
+body.g2 .rep-text{font-family:var(--gilt);font-size:15px}
+body.g2 .joke{opacity:.6;filter:blur(.3px)}
