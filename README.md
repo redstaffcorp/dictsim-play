@@ -6,4 +6,4 @@ https://redstaffcorp.github.io/dictsim-play/
 A forráskód külön, privát repóban van. Ide ne közvetlenül fejlessz, csak a kiadott build kerüljön.
 
 - `index.html` – kezdőlap
-- `demo/` – a Valdoria-demó
+- `demo/` – a demó (válságkezelés, Valdoria; a forrásrepóból `npm run publish:demo`)
