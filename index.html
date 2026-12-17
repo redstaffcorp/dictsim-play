@@ -16,8 +16,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--navy);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
 a{color:var(--yellow)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
-[data-l]{display:none}
-html[lang=hu] [data-l=hu],html[lang=en] [data-l=en]{display:revert}
+html[lang=hu] [data-l=en],html[lang=en] [data-l=hu]{display:none!important}
 .bar{position:sticky;top:0;z-index:10;background:rgba(20,29,56,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:1rem;height:56px}
 .bar img{width:32px;height:32px;border-radius:6px}
@@ -33,7 +32,7 @@ html[lang=hu] .langs [data-set=hu],html[lang=en] .langs [data-set=en]{background
 .ticker .run{display:inline-block;padding:.45rem 0;animation:run 38s linear infinite}
 @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker .run{animation:none}}
-.hero{padding:4.5rem 0 3.5rem;background:radial-gradient(ellipse at 75% 30%,#24356a 0,transparent 60%)}
+.hero{padding:3.5rem 0 3rem;background:radial-gradient(ellipse at 75% 30%,#24356a 0,transparent 60%)}
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
 .kicker{color:var(--yellow);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
 h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;margin:.6rem 0 1rem;text-transform:uppercase}
@@ -47,7 +46,7 @@ h1 s{color:var(--red);text-decoration-thickness:.12em}
 .btn.ghost:hover{border-color:var(--yellow)}
 .small{color:var(--muted);font-size:.9rem;margin-top:.8rem}
 .phone{justify-self:center;width:min(320px,80vw);border-radius:28px;border:10px solid #0b1124;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 2px var(--line);overflow:hidden;transform:rotate(2deg)}
-.phone img{display:block;width:100%}
+.phone img{display:block;width:100%;height:560px;object-fit:cover;object-position:top}
 @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.phone{transform:none}}
 section{padding:4rem 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(1.7rem,3.5vw,2.4rem);text-transform:uppercase;letter-spacing:.04em;margin:0 0 .4rem}
