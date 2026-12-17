@@ -7,7 +7,7 @@
 <meta name="description" content="Szatirikus stratégiai játék egy kitalált országról. A satirical strategy game about a fictional country. Play the demo in your browser.">
 <meta property="og:title" content="Totally Not a Dictatorship">
 <meta property="og:description" content="A satirical strategy game. You just want order. Quite a lot of order.">
-<meta property="og:image" content="https://redstaffcorp.github.io/dictsim-play/img/en-tv-game.png">
+<meta property="og:image" content="https://redstaffcorp.github.io/dictsim-play/img/en-desk-game.jpg">
 <link rel="icon" href="img/icon.png">
 <style>
 :root{--navy:#141d38;--navy2:#1b2748;--line:#2d3b66;--yellow:#f2c12e;--red:#d8312a;--cream:#f1e9d8;--muted:#a9b0c8}
@@ -66,7 +66,8 @@ p.sub{color:var(--muted);margin:0 0 2rem;max-width:44rem}
 .badge.full{background:#2e8b57;color:#fff}
 .badge.wip{background:var(--red);color:#fff}
 .meta{margin-top:.7rem;font-size:.85rem;color:var(--muted)}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.6rem}
+.gallery .big{grid-column:1/-1}
 figure{margin:0}
 figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#0b1124}
 figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem;text-align:center}
@@ -111,8 +112,8 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--muted)
     <p class="small" data-l="en">Free demo in your browser, no install, works on phones. Android version coming soon.</p>
   </div>
   <div class="phone">
-    <img data-l="hu" src="img/hu-tv-game.png" alt="A játék fő képernyője">
-    <img data-l="en" src="img/en-tv-game.png" alt="The main game screen">
+    <img data-l="hu" src="img/hu-mobile-game.jpg" alt="A játék fő képernyője">
+    <img data-l="en" src="img/en-mobile-game.jpg" alt="The main game screen">
   </div>
 </div></header>
 
@@ -201,14 +202,14 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--muted)
 
 <section id="gallery"><div class="wrap">
   <h2><span data-l="hu">Képek a játékból</span><span data-l="en">Screenshots</span></h2>
-  <p class="sub" data-l="hu">Ugyanaz az ország négy kinézetben, plusz a kör végi titkos jelentés.</p>
-  <p class="sub" data-l="en">The same country in four looks, plus the top-secret end-of-turn report.</p>
+  <p class="sub" data-l="hu">Telefonon és asztali gépen is. Az alapértelmezett Állami tévé kinézet, a végén a leleplező statisztikákkal.</p>
+  <p class="sub" data-l="en">On phones and on desktop. The default State TV look, with the revealing statistics at the end.</p>
   <div class="gallery">
-    <figure><img data-l="hu" src="img/hu-tv-menu.png" alt="" loading="lazy"><img data-l="en" src="img/en-tv-menu.png" alt="" loading="lazy"><figcaption data-l="hu">Indítómenü: mód, ország, nehézség</figcaption><figcaption data-l="en">Start menu: mode, country, difficulty</figcaption></figure>
-    <figure><img data-l="hu" src="img/hu-tv-report.png" alt="" loading="lazy"><img data-l="en" src="img/en-tv-report.png" alt="" loading="lazy"><figcaption data-l="hu">Szigorúan titkos körjelentés</figcaption><figcaption data-l="en">The top-secret turn report</figcaption></figure>
-    <figure><img data-l="hu" src="img/hu-tabloid-game.png" alt="" loading="lazy"><img data-l="en" src="img/en-tabloid-game.png" alt="" loading="lazy"><figcaption data-l="hu">Bulvárlap kinézet</figcaption><figcaption data-l="en">Tabloid look</figcaption></figure>
-    <figure><img data-l="hu" src="img/hu-portal-game.png" alt="" loading="lazy"><img data-l="en" src="img/en-portal-game.png" alt="" loading="lazy"><figcaption data-l="hu">Ügyfélkapu kinézet</figcaption><figcaption data-l="en">Government portal look</figcaption></figure>
-    <figure><img data-l="hu" src="img/hu-classic-game.png" alt="" loading="lazy"><img data-l="en" src="img/en-classic-game.png" alt="" loading="lazy"><figcaption data-l="hu">Klasszikus plakát kinézet</figcaption><figcaption data-l="en">Classic poster look</figcaption></figure>
+    <figure class="big"><img data-l="hu" src="img/hu-desk-game.jpg" alt="Asztali gépen minden egy képernyőn: kártyák, népcsoportok, térkép, élő hírszalag" loading="lazy"><img data-l="en" src="img/en-desk-game.jpg" alt="On desktop everything fits on one screen: cards, groups, map, live news ticker" loading="lazy"><figcaption data-l="hu">Asztali gépen minden egy képernyőn: kártyák, népcsoportok, térkép, élő hírszalag</figcaption><figcaption data-l="en">On desktop everything fits on one screen: cards, groups, map, live news ticker</figcaption></figure>
+    <figure><img data-l="hu" src="img/hu-desk-finale.jpg" alt="Látványos vég: győzelem vagy bukás, csillagos gonoszság-értékeléssel" loading="lazy"><img data-l="en" src="img/en-desk-finale.jpg" alt="A dramatic ending: victory or downfall, with a star rating for your evil" loading="lazy"><figcaption data-l="hu">Látványos vég: győzelem vagy bukás, csillagos gonoszság-értékeléssel</figcaption><figcaption data-l="en">A dramatic ending: victory or downfall, with a star rating for your evil</figcaption></figure>
+    <figure><img data-l="hu" src="img/hu-desk-end.jpg" alt="Eredmény, pontszám és indítókód, hogy a barátaid is megpróbálhassák" loading="lazy"><img data-l="en" src="img/en-desk-end.jpg" alt="Results, score and a seed code so your friends can try the same run" loading="lazy"><figcaption data-l="hu">Eredmény, pontszám és indítókód, hogy a barátaid is megpróbálhassák</figcaption><figcaption data-l="en">Results, score and a seed code so your friends can try the same run</figcaption></figure>
+    <figure class="big"><img data-l="hu" src="img/hu-map-reveal.jpg" alt="Leleplezés: amit a jelentések mutattak, és ami valóban volt" loading="lazy"><img data-l="en" src="img/en-map-reveal.jpg" alt="The reveal: what your reports showed versus what really happened" loading="lazy"><figcaption data-l="hu">Leleplezés: amit a jelentések mutattak, és ami valóban volt</figcaption><figcaption data-l="en">The reveal: what your reports showed versus what really happened</figcaption></figure>
+    <figure class="big"><img data-l="hu" src="img/hu-skins.jpg" alt="Ugyanaz az ország három másik kinézetben" loading="lazy"><img data-l="en" src="img/en-skins.jpg" alt="The same country in three other looks" loading="lazy"><figcaption data-l="hu">Ugyanaz az ország három másik kinézetben</figcaption><figcaption data-l="en">The same country in three other looks</figcaption></figure>
   </div>
 </div></section>
 
