@@ -4,22 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Totally Not a Dictatorship</title>
+<meta name="description" content="Szatirikus stratégiai játék egy kitalált országról. A satirical strategy game about a fictional country. Play the demo in your browser.">
+<meta property="og:title" content="Totally Not a Dictatorship">
+<meta property="og:description" content="A satirical strategy game. You just want order. Quite a lot of order.">
+<meta property="og:image" content="https://redstaffcorp.github.io/dictsim-play/img/en-tv-game.png">
+<link rel="icon" href="img/icon.png">
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1b1a17; color: #f1e9d8; font-family: system-ui, sans-serif; }
-  main { max-width: 34rem; padding: 2rem; text-align: center; }
-  h1 { font-size: 2.2rem; letter-spacing: .05em; margin: 0 0 .5rem; }
-  p { line-height: 1.5; color: #cfc6b3; }
-  a.btn { display: inline-block; margin-top: 1rem; padding: .8rem 1.6rem; background: #b3261e; color: #fff; text-decoration: none; font-weight: 600; border-radius: 4px; }
-  a.btn:hover { background: #d0342b; }
-  small { display: block; margin-top: 2rem; color: #8d8574; }
+:root{--navy:#141d38;--navy2:#1b2748;--line:#2d3b66;--yellow:#f2c12e;--red:#d8312a;--cream:#f1e9d8;--muted:#a9b0c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:var(--yellow)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+[data-l]{display:none}
+html[lang=hu] [data-l=hu],html[lang=en] [data-l=en]{display:revert}
+.bar{position:sticky;top:0;z-index:10;background:rgba(20,29,56,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:1rem;height:56px}
+.bar img{width:32px;height:32px;border-radius:6px}
+.bar b{letter-spacing:.06em;font-size:.95rem}
+.bar nav{margin-left:auto;display:flex;gap:1rem;align-items:center}
+.bar nav a{color:var(--cream);text-decoration:none;font-size:.9rem;opacity:.85}
+.bar nav a:hover{opacity:1;color:var(--yellow)}
+.langs button{background:none;border:1px solid var(--line);color:var(--muted);padding:.25rem .55rem;font-weight:700;cursor:pointer;border-radius:4px}
+html[lang=hu] .langs [data-set=hu],html[lang=en] .langs [data-set=en]{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+@media (max-width:720px){.bar nav a{display:none}.bar b{font-size:.8rem}}
+.ticker{background:var(--yellow);color:var(--navy);font-weight:800;white-space:nowrap;overflow:hidden;display:flex;font-size:.95rem}
+.ticker .tag{background:var(--red);color:#fff;padding:.45rem .9rem;flex:none;letter-spacing:.05em;position:relative;z-index:1}
+.ticker .run{display:inline-block;padding:.45rem 0;animation:run 38s linear infinite}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .run{animation:none}}
+.hero{padding:4.5rem 0 3.5rem;background:radial-gradient(ellipse at 75% 30%,#24356a 0,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+.kicker{color:var(--yellow);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;margin:.6rem 0 1rem;text-transform:uppercase}
+h1 s{color:var(--red);text-decoration-thickness:.12em}
+.lead{font-size:1.2rem;color:#d7dbea;max-width:36rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-block;padding:.95rem 1.6rem;border-radius:6px;font-weight:800;text-decoration:none;letter-spacing:.03em}
+.btn.main{background:var(--yellow);color:var(--navy)}
+.btn.main:hover{background:#ffd84f}
+.btn.ghost{border:2px solid var(--line);color:var(--cream)}
+.btn.ghost:hover{border-color:var(--yellow)}
+.small{color:var(--muted);font-size:.9rem;margin-top:.8rem}
+.phone{justify-self:center;width:min(320px,80vw);border-radius:28px;border:10px solid #0b1124;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 2px var(--line);overflow:hidden;transform:rotate(2deg)}
+.phone img{display:block;width:100%}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.phone{transform:none}}
+section{padding:4rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);text-transform:uppercase;letter-spacing:.04em;margin:0 0 .4rem}
+p.sub{color:var(--muted);margin:0 0 2rem;max-width:44rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:10px;padding:1.3rem}
+.card h3{margin:.2rem 0 .5rem;font-size:1.1rem}
+.card p{margin:0;color:#cdd2e3;font-size:.97rem}
+.ico{font-size:1.8rem}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.mode{background:var(--navy2);border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:10px;padding:1.3rem}
+.mode.dev{border-left-color:#59648a;background:repeating-linear-gradient(135deg,var(--navy2) 0 18px,#19234a 18px 36px)}
+.mode h3{margin:0 0 .4rem;font-size:1.25rem}
+.mode p{margin:0;color:#cdd2e3}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;margin-bottom:.6rem}
+.badge.ok{background:var(--yellow);color:var(--navy)}
+.badge.full{background:#2e8b57;color:#fff}
+.badge.wip{background:var(--red);color:#fff}
+.meta{margin-top:.7rem;font-size:.85rem;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+figure{margin:0}
+figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#0b1124}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem;text-align:center}
+.quote{font-size:clamp(1.3rem,3vw,1.9rem);font-style:italic;max-width:50rem;margin:0 auto;text-align:center}
+.quote small{display:block;font-style:normal;color:var(--yellow);font-size:.95rem;margin-top:.6rem;letter-spacing:.1em;text-transform:uppercase}
+.road{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.road li{background:var(--navy2);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;display:flex;gap:.8rem;align-items:baseline}
+.road li b{flex:none;width:8rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.road .done b{color:#5fd08f}.road .soon b{color:var(--yellow)}.road .later b{color:#ff7a72}
+footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
-<main>
-  <h1>Totally Not a Dictatorship</h1>
-  <p>Szatirikus stratégiai játék egy kitalált országról. A teljes verzió fejlesztés alatt áll, addig kipróbálhatod a demót: hatalomra jutás Valdoriában, három nehézségi szinten.</p>
-  <a class="btn" href="demo/">Demó indítása</a>
-  <small>Demó · Hatalomra jutás, Valdoria · böngészőben fut, telepítés nélkül</small>
-</main>
+<div class="bar"><div class="wrap">
+  <img src="img/icon.png" alt=""><b>TOTALLY NOT A DICTATORSHIP</b>
+  <nav>
+    <a href="#modes"><span data-l="hu">Játékmódok</span><span data-l="en">Modes</span></a>
+    <a href="#fun"><span data-l="hu">Miért jó?</span><span data-l="en">Why play</span></a>
+    <a href="#gallery"><span data-l="hu">Képek</span><span data-l="en">Screenshots</span></a>
+    <a href="#roadmap"><span data-l="hu">Fejlesztés</span><span data-l="en">Roadmap</span></a>
+    <span class="langs"><button data-set="hu">HU</button> <button data-set="en">EN</button></span>
+  </nav>
+</div></div>
+
+<div class="ticker" aria-hidden="true"><span class="tag" data-l="hu">FRISS HÍREK</span><span class="tag" data-l="en">BREAKING</span>
+  <span class="run" data-l="hu">&nbsp;A Vezér ma ismét meghallgatta a népet · Rekordtermés a hivatalos statisztikák szerint · A sajtó szabad, csak éppen nem ír · A választás tisztességes lesz, az eredményt már ismerjük · &nbsp;A Vezér ma ismét meghallgatta a népet · Rekordtermés a hivatalos statisztikák szerint · A sajtó szabad, csak éppen nem ír · A választás tisztességes lesz, az eredményt már ismerjük · </span>
+  <span class="run" data-l="en">&nbsp;The Leader listened to the people again today · Record harvest, according to official statistics · The press is free, it just isn't writing · The election will be fair, the result is already known · &nbsp;The Leader listened to the people again today · Record harvest, according to official statistics · The press is free, it just isn't writing · The election will be fair, the result is already known · </span>
+</div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kicker" data-l="hu">Szatirikus stratégiai játék</div>
+    <div class="kicker" data-l="en">A satirical strategy game</div>
+    <h1>Totally <s>Not</s> a Dictatorship</h1>
+    <p class="lead" data-l="hu">Te csak rendet akarsz. Egy kicsit sok rendet. Vezess egy kitalált országot: nyerd meg a választást, foglald el csendben az intézményeket, és tartsd fenn a látszatot, hogy ez még mindig demokrácia.</p>
+    <p class="lead" data-l="en">You just want order. Quite a lot of order. Run a fictional country: win the election, quietly capture the institutions, and keep up the appearance that this is still a democracy.</p>
+    <div class="cta">
+      <a class="btn main" href="demo/"><span data-l="hu">▶ Demó indítása</span><span data-l="en">▶ Play the demo</span></a>
+      <a class="btn ghost" href="#modes"><span data-l="hu">Játékmódok</span><span data-l="en">Game modes</span></a>
+    </div>
+    <p class="small" data-l="hu">Ingyenes demó a böngészőben, telepítés nélkül, telefonon is. Android-verzió hamarosan.</p>
+    <p class="small" data-l="en">Free demo in your browser, no install, works on phones. Android version coming soon.</p>
+  </div>
+  <div class="phone">
+    <img data-l="hu" src="img/hu-tv-game.png" alt="A játék fő képernyője">
+    <img data-l="en" src="img/en-tv-game.png" alt="The main game screen">
+  </div>
+</div></header>
+
+<section id="modes"><div class="wrap">
+  <h2><span data-l="hu">Játékmódok</span><span data-l="en">Game modes</span></h2>
+  <p class="sub" data-l="hu">Minden mód más fejezet egy autokrata pályafutásából: a hatalom megszerzésétől a megtartásáig, és tovább.</p>
+  <p class="sub" data-l="en">Every mode is a different chapter in an autocrat's career: from grabbing power to keeping it, and beyond.</p>
+  <div class="modes">
+    <div class="mode"><span class="badge ok" data-l="hu">Kész · a demóban</span><span class="badge ok" data-l="en">Ready · in the demo</span>
+      <h3 data-l="hu">Hatalomra jutás</h3><h3 data-l="en">Rise to Power</h3>
+      <p data-l="hu">Ideiglenes kormányfő vagy egy működő demokráciában, kisebbségi támogatással. Tíz hónap múlva előrehozott választás. Populizmus, ajándékok, egy kényelmes ellenség, vagy egy jól időzített válság?</p>
+      <p data-l="en">You're interim head of government in a working democracy, with minority support. A snap election is ten months away. Populism, handouts, a convenient enemy, or a well-timed crisis?</p>
+      <div class="meta" data-l="hu">10 kör · cél: legalább 50% a választáson</div><div class="meta" data-l="en">10 turns · goal: at least 50% of the vote</div></div>
+    <div class="mode"><span class="badge full" data-l="hu">Kész · teljes verzió</span><span class="badge full" data-l="en">Ready · full version</span>
+      <h3 data-l="hu">Kiépítés</h3><h3 data-l="en">Consolidation</h3>
+      <p data-l="hu">Frissen megválasztott vezető vagy, a sajtó szabad, a bíróságok függetlenek, és mindenki figyel. Foglald el egyenként a közmédiát, a bíróságokat, az ügyészséget, a választási bizottságot és a felügyeleteket, úgy, hogy senki ne vegye észre.</p>
+      <p data-l="en">You're freshly elected, the press is free, the courts are independent, and everyone is watching. Capture public media, the courts, the prosecutors, the election commission and the watchdogs one by one, without anyone noticing.</p>
+      <div class="meta" data-l="hu">30 kör · közben választásokat is nyerni kell</div><div class="meta" data-l="en">30 turns · and you still have to win elections</div></div>
+    <div class="mode"><span class="badge full" data-l="hu">Kész · teljes verzió</span><span class="badge full" data-l="en">Ready · full version</span>
+      <h3 data-l="hu">Válságkezelés</h3><h3 data-l="en">Crisis Management</h3>
+      <p data-l="hu">A puskaporos hordó robbanni készül: tüntetnek az utcán, ingadozik a hadsereg, üres a kassza. Csillapítsd le az országot, és ha lehet, légy még gonoszabb, mint előtte.</p>
+      <p data-l="en">The powder keg is about to blow: people are in the streets, the army is wavering, the treasury is empty. Calm the country down and, if at all possible, become even more evil than before.</p>
+      <div class="meta" data-l="hu">12 kör · cél: 3 kör egymás után tüntetés nélkül</div><div class="meta" data-l="en">12 turns · goal: 3 turns in a row without protests</div></div>
+    <div class="mode"><span class="badge full" data-l="hu">Kész · teljes verzió</span><span class="badge full" data-l="en">Ready · full version</span>
+      <h3 data-l="hu">Túlélő mód</h3><h3 data-l="en">Survival</h3>
+      <p data-l="hu">Stabil kezdés, nincs körlimit. A harag egyre gyorsabban nő, a válságok sűrűsödnek, a nyomok gyűlnek. Előbb-utóbb mindenki bukik, vagy időben kiszáll. A kérdés csak az, meddig bírod.</p>
+      <p data-l="en">A stable start and no turn limit. Anger builds faster and faster, crises pile up, traces accumulate. Sooner or later everyone falls, or gets out in time. The only question is how long you last.</p>
+      <div class="meta" data-l="hu">végtelen · minden túlélt kör pontot ér</div><div class="meta" data-l="en">endless · every turn survived scores</div></div>
+    <div class="mode dev"><span class="badge wip" data-l="hu">Fejlesztés alatt</span><span class="badge wip" data-l="en">In development</span>
+      <h3 data-l="hu">Békés felemelkedés</h3><h3 data-l="en">Peaceful Rise</h3>
+      <p data-l="hu">Növekedés mint legitimáció. Építs gazdasági csodát erős kézzel, és kapaszkodj fel a nagyhatalmak közé négy korszakon át, miközben a hegemón egyre idegesebb.</p>
+      <p data-l="en">Growth as legitimacy. Build an economic miracle with a firm hand and climb among the great powers across four eras, while the hegemon grows ever more nervous.</p>
+      <div class="meta" data-l="hu">60 kör · cél: a világ három legerősebb hatalma közé kerülni</div><div class="meta" data-l="en">60 turns · goal: become a top-3 world power</div></div>
+    <div class="mode dev"><span class="badge wip" data-l="hu">Fejlesztés alatt</span><span class="badge wip" data-l="en">In development</span>
+      <h3 data-l="hu">Terjeszkedés</h3><h3 data-l="en">Sphere of Influence</h3>
+      <p data-l="hu">Most te vagy a pártfogó. Juttasd hatalomra a bábodat a szomszéd országban, aztán jöhet a következő. A végtelen változatban csatlósbirodalmat építhetsz, amíg a rivális nagyhatalmak el nem hódítják tőled.</p>
+      <p data-l="en">Now you are the patron. Get your puppet into power next door, then move on to the next country. In the endless variant you build an empire of client states, until rival powers steal them away.</p>
+      <div class="meta" data-l="hu">20 kör, vagy végtelen csatlósbirodalom</div><div class="meta" data-l="en">20 turns, or an endless client empire</div></div>
+    <div class="mode dev"><span class="badge wip" data-l="hu">Fejlesztés alatt</span><span class="badge wip" data-l="en">In development</span>
+      <h3 data-l="hu">Kampány</h3><h3 data-l="en">Campaign</h3>
+      <p data-l="hu">Egy teljes pályafutás egyetlen történetben: hatalomra jutsz, kiépíted a rendszert, túléled a válságokat, és a döntéseid következményei végigkísérnek.</p>
+      <p data-l="en">A whole career in one story: rise to power, build the system, survive the crises, and live with the consequences of every decision.</p>
+      <div class="meta" data-l="hu">egymásra épülő fejezetek</div><div class="meta" data-l="en">connected chapters</div></div>
+  </div>
+</div></section>
+
+<section id="fun"><div class="wrap">
+  <h2><span data-l="hu">Amiért megéri vezérnek lenni</span><span data-l="en">Why it's fun to be the Leader</span></h2>
+  <p class="sub" data-l="hu">Egyszerű kártyás körök, mögöttük meglepően mély szimuláció, és rengeteg fekete humor.</p>
+  <p class="sub" data-l="en">Simple card-based turns, a surprisingly deep simulation underneath, and a lot of dark humour.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🃏</div><h3 data-l="hu">13 kártyacsomag</h3><h3 data-l="en">13 card categories</h3>
+      <p data-l="hu">Propaganda, ajándékok, elnyomás, korrupció, személyi kultusz, trollgyár, „oszd meg és uralkodj”. Körönként legfeljebb három döntés, és mindegyiknek ára van.</p>
+      <p data-l="en">Propaganda, handouts, repression, corruption, personality cult, troll farms, divide and rule. Up to three decisions a turn, and every one has a price.</p></div>
+    <div class="card"><div class="ico">👥</div><h3 data-l="hu">Hat népcsoport, három generáció</h3><h3 data-l="en">Six groups, three generations</h3>
+      <p data-l="hu">Munkások, parasztok, értelmiség, hadsereg, egyház, oligarchák. A nyugdíjas a közmédiát nézi, a fiatal az internetet, és ha elég dühös, kivándorol.</p>
+      <p data-l="en">Workers, peasants, intellectuals, army, church, oligarchs. Pensioners watch state TV, the young read the internet, and if they're angry enough, they emigrate.</p></div>
+    <div class="card"><div class="ico">🕵️</div><h3 data-l="hu">Az udvar hazudik</h3><h3 data-l="en">Your court lies to you</h3>
+      <p data-l="hu">Nem a valóságot látod, hanem a jelentést. A talpnyalók szépítenek, a tüntetés váratlanul tör ki. A végén kiderül, mennyit hazudtak neked.</p>
+      <p data-l="en">You don't see reality, you see the report. Sycophants sugar-coat everything and protests come out of nowhere. At the end you learn how much they lied.</p></div>
+    <div class="card"><div class="ico">😈</div><h3 data-l="hu">A gonoszság a pontszám</h3><h3 data-l="en">Evil is your score</h3>
+      <p data-l="hu">Túlélni kevés: minden aljas lépés gonoszságpontot ér. Visszavonulsz időben a pontjaiddal, vagy maradsz a duplázásért?</p>
+      <p data-l="en">Surviving isn't enough: every dirty trick earns evil points. Retire in time with your winnings, or stay for double or nothing?</p></div>
+    <div class="card"><div class="ico">👑</div><h3 data-l="hu">Hübrisz és kultusz</h3><h3 data-l="en">Hubris and cult</h3>
+      <p data-l="hu">Szobrok, címek, ceremóniák. Ahogy nő a kultusz, a portréd lassan bearanyozódik. „Éljen a Vezér!”</p>
+      <p data-l="en">Statues, titles, ceremonies. As the cult grows, your portrait slowly turns to gold. “Long live the Leader!”</p></div>
+    <div class="card"><div class="ico">💸</div><h3 data-l="hu">Államcsőd</h3><h3 data-l="en">National bankruptcy</h3>
+      <p data-l="hu">Hitelből lehet élni, egy darabig. Ha elfogy a pénz: megszorítás, pénznyomtatás, vagy a pártfogó mentőcsomagja, a maga apró betűs feltételeivel.</p>
+      <p data-l="en">You can live on loans, for a while. When the money runs out: austerity, the printing press, or the patron's bailout, with its small print.</p></div>
+    <div class="card"><div class="ico">🎲</div><h3 data-l="hu">Indítókód a barátoknak</h3><h3 data-l="en">Seed codes for friends</h3>
+      <p data-l="hu">Ugyanaz a kód, ugyanaz az ország és ugyanaz a sors. Küldd át, és derüljön ki, ki a gonoszabb diktátor.</p>
+      <p data-l="en">Same code, same country, same fate. Send it to a friend and find out who is the more evil dictator.</p></div>
+    <div class="card"><div class="ico">📺</div><h3 data-l="hu">Négy kinézet</h3><h3 data-l="en">Four looks</h3>
+      <p data-l="hu">Állami tévé élő hírszalaggal, steril kormányzati Ügyfélkapu, harsány Bulvárlap, vagy a Klasszikus propagandaplakát.</p>
+      <p data-l="en">State TV with a live news ticker, a sterile government portal, a loud tabloid, or the classic propaganda poster.</p></div>
+    <div class="card"><div class="ico">🚪</div><h3 data-l="hu">Kiszállás stílusosan</h3><h3 data-l="en">Exit in style</h3>
+      <p data-l="hu">Választás kiírása, tárgyalásos átmenet, vagy száműzetés egy napfényes tengerparti villába. Nem mindenkinek jut happy end.</p>
+      <p data-l="en">Call an election, negotiate a transition, or flee into exile to a sunny seaside villa. Not everyone gets a happy ending.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="quote" data-l="hu">„Ez nem diktatúra. Csak nagyon sok a rend.”<small>A Nemzet Szolgája</small></p>
+  <p class="quote" data-l="en">“This is not a dictatorship. There is just a lot of order.”<small>The Servant of the Nation</small></p>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2><span data-l="hu">Képek a játékból</span><span data-l="en">Screenshots</span></h2>
+  <p class="sub" data-l="hu">Ugyanaz az ország négy kinézetben, plusz a kör végi titkos jelentés.</p>
+  <p class="sub" data-l="en">The same country in four looks, plus the top-secret end-of-turn report.</p>
+  <div class="gallery">
+    <figure><img data-l="hu" src="img/hu-tv-menu.png" alt="" loading="lazy"><img data-l="en" src="img/en-tv-menu.png" alt="" loading="lazy"><figcaption data-l="hu">Indítómenü: mód, ország, nehézség</figcaption><figcaption data-l="en">Start menu: mode, country, difficulty</figcaption></figure>
+    <figure><img data-l="hu" src="img/hu-tv-report.png" alt="" loading="lazy"><img data-l="en" src="img/en-tv-report.png" alt="" loading="lazy"><figcaption data-l="hu">Szigorúan titkos körjelentés</figcaption><figcaption data-l="en">The top-secret turn report</figcaption></figure>
+    <figure><img data-l="hu" src="img/hu-tabloid-game.png" alt="" loading="lazy"><img data-l="en" src="img/en-tabloid-game.png" alt="" loading="lazy"><figcaption data-l="hu">Bulvárlap kinézet</figcaption><figcaption data-l="en">Tabloid look</figcaption></figure>
+    <figure><img data-l="hu" src="img/hu-portal-game.png" alt="" loading="lazy"><img data-l="en" src="img/en-portal-game.png" alt="" loading="lazy"><figcaption data-l="hu">Ügyfélkapu kinézet</figcaption><figcaption data-l="en">Government portal look</figcaption></figure>
+    <figure><img data-l="hu" src="img/hu-classic-game.png" alt="" loading="lazy"><img data-l="en" src="img/en-classic-game.png" alt="" loading="lazy"><figcaption data-l="hu">Klasszikus plakát kinézet</figcaption><figcaption data-l="en">Classic poster look</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <h2><span data-l="hu">Hol tart a fejlesztés?</span><span data-l="en">Development status</span></h2>
+  <p class="sub" data-l="hu">A játék aktív fejlesztés alatt áll. Ami már kész, és ami jön:</p>
+  <p class="sub" data-l="en">The game is in active development. What's done and what's next:</p>
+  <ul class="road">
+    <li class="done"><b data-l="hu">Kész</b><b data-l="en">Done</b><span data-l="hu">Négy játékmód, két ország és véletlen ország, három nehézség, mentés, indítókód, magyar és angol nyelv, négy kinézet, zene és hangok, böngészős demó.</span><span data-l="en">Four game modes, two countries plus random ones, three difficulties, saving, seed codes, Hungarian and English, four looks, music and sound, browser demo.</span></li>
+    <li class="soon"><b data-l="hu">Hamarosan</b><b data-l="en">Coming soon</b><span data-l="hu">Android-kiadás a Google Playen.</span><span data-l="en">Android release on Google Play.</span></li>
+    <li class="later"><b data-l="hu">Fejlesztés alatt</b><b data-l="en">In development</b><span data-l="hu">Békés felemelkedés, Terjeszkedés (csatlósbirodalommal), Kampány.</span><span data-l="en">Peaceful Rise, Sphere of Influence (with client empire), Campaign.</span></li>
+  </ul>
+  <div class="cta"><a class="btn main" href="demo/"><span data-l="hu">▶ Kipróbálom a demót</span><span data-l="en">▶ Try the demo</span></a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p data-l="hu">A játék szatíra. Minden ország, párt és személy kitalált; bármilyen hasonlóság a valósággal a véletlen műve, és egyáltalán nem diktatúra.</p>
+  <p data-l="en">This game is satire. All countries, parties and people are fictional; any resemblance to reality is purely coincidental, and totally not a dictatorship.</p>
+  <p>© 2026 redstaffcorp · <a href="demo/">Demo</a></p>
+</div></footer>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get('lang');
+  var saved=null;try{saved=localStorage.getItem('tnad-lang')}catch(e){}
+  var l=q||saved||((navigator.language||'').toLowerCase().indexOf('hu')===0?'hu':'en');
+  function set(x){if(x!=='hu'&&x!=='en')x='en';document.documentElement.lang=x;try{localStorage.setItem('tnad-lang',x)}catch(e){}}
+  set(l);
+  document.querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){set(b.getAttribute('data-set'))}});
+})();
+</script>
 </body>
 </html>
